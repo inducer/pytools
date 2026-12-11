@@ -62,7 +62,7 @@ def open_unique_debug_file(stem, extension=""):
 
 # {{{ refcount debugging ------------------------------------------------------
 
-class RefDebugQuit(Exception):  # ruff:ignore[error-suffix-on-exception-name]
+class RefDebugQuit(Exception):  # ruff:ignore[exception-class-without-error-suffix]
     pass
 
 

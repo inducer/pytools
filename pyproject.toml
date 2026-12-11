@@ -83,12 +83,12 @@ extend-select = [
 ]
 extend-ignore = [
     "complex-structure",
-    "f-string",
+    "str-format",
     "missing-whitespace-around-arithmetic-operator",
     "module-import-not-at-top-of-file",
     "multiple-spaces-before-operator",
     "printf-string-formatting",
-    "pytest-parameter-with-default-argument",
+    "pytest-parameter-with-default-value",
 
     # FIXME: This is a longer discussion...
     "non-empty-init-module",
@@ -98,8 +98,8 @@ extend-ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"pytools/test/*.py" = ["exec-builtin"]
-"doc/conf.py" = ["exec-builtin"]
+"pytools/test/*.py" = ["exec"]
+"doc/conf.py" = ["exec"]
 
 [tool.ruff.lint.flake8-quotes]
 docstring-quotes = "double"
