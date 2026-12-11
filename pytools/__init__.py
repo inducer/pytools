@@ -646,7 +646,7 @@ class DependentDictionary(Generic[T, R_co]):
     def __setitem__(self, key: T, value: R_co) -> None:
         self._Dictionary[key] = value
 
-    def genuineKeys(self):  # ruff:ignore[invalid-function-name]
+    def genuineKeys(self):  # ruff:ignore[non-lowercase-function-name]
         return list(self._Dictionary.keys())
 
     def iteritems(self) -> Iterable[tuple[T, R_co]]:
@@ -874,7 +874,7 @@ def memoize_method(
             cache_dict_name=intern(f"_memoize_dic_{method.__name__}"))
 
 
-class keyed_memoize_on_first_arg(Generic[T, P, R_co]):  # ruff:ignore[invalid-class-name]
+class keyed_memoize_on_first_arg(Generic[T, P, R_co]):  # ruff:ignore[non-camel-case-class-name]
     """Like :func:`memoize_method`, but for functions that take the object
     in which memoization information is stored as first argument.
 
@@ -932,7 +932,7 @@ class keyed_memoize_on_first_arg(Generic[T, P, R_co]):  # ruff:ignore[invalid-cl
         return new_wrapper
 
 
-class keyed_memoize_method(keyed_memoize_on_first_arg):  # ruff:ignore[invalid-class-name]
+class keyed_memoize_method(keyed_memoize_on_first_arg):  # ruff:ignore[non-camel-case-class-name]
     """Like :class:`memoize_method`, but additionally uses a function *key* to
     compute the key under which the function result is stored.
 
@@ -953,7 +953,7 @@ class keyed_memoize_method(keyed_memoize_on_first_arg):  # ruff:ignore[invalid-c
         return intern(f"_memoize_dic_{function.__name__}")
 
 
-class memoize_in:  # ruff:ignore[invalid-class-name]
+class memoize_in:  # ruff:ignore[non-camel-case-class-name]
     """Adds a cache to the function it decorates. The cache is attached
     to *container* and must be uniquely specified by *identifier* (i.e.
     all functions using the same *container* and *identifier* will be using
@@ -1002,7 +1002,7 @@ class memoize_in:  # ruff:ignore[invalid-class-name]
         return new_inner
 
 
-class keyed_memoize_in(Generic[P]):  # ruff:ignore[invalid-class-name]
+class keyed_memoize_in(Generic[P]):  # ruff:ignore[non-camel-case-class-name]
     """Like :class:`memoize_in`, but additionally uses a function *key* to
     compute the key under which the function result is memoized.
 
@@ -2879,7 +2879,7 @@ class DebugProcessLogger(ProcessLogger):
     default_noisy_level: ClassVar[int] = logging.DEBUG
 
 
-class log_process:  # ruff:ignore[invalid-class-name]
+class log_process:  # ruff:ignore[non-camel-case-class-name]
     """A decorator that uses :class:`ProcessLogger` to log data about calls
     to the wrapped function.
 

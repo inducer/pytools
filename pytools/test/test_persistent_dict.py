@@ -513,7 +513,7 @@ def test_frozenorderedset_hashing() -> None:
     assert keyb(FrozenOrderedSet([1, 2, 3])) == keyb(FrozenOrderedSet([3, 2, 1]))
 
 
-def test_ABC_hashing() -> None:  # ruff:ignore[invalid-function-name]
+def test_ABC_hashing() -> None:  # ruff:ignore[non-lowercase-function-name]
     from abc import ABC
 
     keyb = KeyBuilder()
