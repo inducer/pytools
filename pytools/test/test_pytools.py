@@ -311,6 +311,29 @@ def test_processlogger():
         sleep(0.3)
 
 
+def test_processlogger_stops_late_start_thread(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    from io import StringIO
+
+    from pytools import ProcessLogger
+
+    class InteractiveInput(StringIO):
+        def isatty(self) -> bool:
+            return True
+
+    with InteractiveInput() as stdin:
+        monkeypatch.setattr(sys, "stdin", stdin)
+        monkeypatch.delenv("PYTOOLS_LOG_NO_THREADS", raising=False)
+
+        plog = ProcessLogger(logger, "short interactive process",
+                long_threshold_seconds=1)
+        thread = plog.late_start_log_thread
+        assert thread.ident is not None
+        plog.done()
+        thread.join(timeout=1)
+        assert not thread.is_alive()
+
+
 def test_table():
     import math
 
