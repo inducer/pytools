@@ -315,9 +315,12 @@ def test_processlogger_stops_late_start_thread(
         monkeypatch: pytest.MonkeyPatch) -> None:
     from io import StringIO
 
+    from typing_extensions import override
+
     from pytools import ProcessLogger
 
     class InteractiveInput(StringIO):
+        @override
         def isatty(self) -> bool:
             return True
 
