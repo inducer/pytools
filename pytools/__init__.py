@@ -2747,13 +2747,10 @@ class ProcessTimer:
 def _log_start_if_long(
         logger: logging.Logger,
         sleep_duration: float,
-        done_indicator: list[bool],
+        done_event: threading.Event,
         noisy_level: int,
         description: str) -> None:
-    from time import sleep
-    sleep(sleep_duration)
-
-    if not done_indicator[0]:
+    if not done_event.wait(sleep_duration):
         logger.log(
                 noisy_level, "%s: started %.gs ago",
                 description,
@@ -2780,7 +2777,7 @@ class ProcessLogger:
     late_start_log_thread: threading.Thread
     timer: ProcessTimer
 
-    _done_indicator: list[bool]
+    _done_event: threading.Event
 
     def __init__(
             self,
@@ -2798,12 +2795,11 @@ class ProcessLogger:
                 0.3 if long_threshold_seconds is None else long_threshold_seconds)
 
         self.logger.log(self.silent_level, "%s: start", self.description)
-        self._done_indicator = [False]
-
         import threading
+        self._done_event = threading.Event()
         self.late_start_log_thread = threading.Thread(
                 target=_log_start_if_long,
-                args=(logger, 10*self.long_threshold_seconds, self._done_indicator,
+                args=(logger, 10*self.long_threshold_seconds, self._done_event,
                       self.noisy_level, self.description),
 
                 # Do not delay interpreter exit if thread not finished.
@@ -2846,7 +2842,7 @@ class ProcessLogger:
              extra_msg: str | None = None,
              *extra_fmt_args: object) -> None:
         self.timer.done()
-        self._done_indicator[0] = True
+        self._done_event.set()
 
         wall = self.timer.wall_elapsed
         assert wall is not None
