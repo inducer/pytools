@@ -158,7 +158,7 @@ class EOCRecorder:
         return self.pretty_print()
 
     def write_gnuplot_file(self, filename: str | os.PathLike[str]) -> None:
-        with open(filename, "w") as outfile:
+        with open(filename, "w", encoding="utf-8") as outfile:
             outfile.writelines(f"{absc:f} {err:f}\n" for absc, err in self.history)
             result = self.estimate_order_of_convergence()
             const = result[0, 0]
