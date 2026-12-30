@@ -77,6 +77,18 @@ def test_aggregate_2():
     assert agg.column_data("value") == list(range(20))
 
 
+def test_join_preserves_key_column_name():
+    from pytools.datatable import DataTable
+
+    users = DataTable(("user_id", "name"), [(1, "Ada")])
+    scores = DataTable(("id", "score"), [(1, 42)])
+
+    for outer in [False, True]:
+        joined = users.join("user_id", "id", scores, outer=outer)
+        assert joined.column_names == ("user_id", "name", "score")
+        assert joined.get(user_id=1).score == 42
+
+
 def test_join():
     et = get_employee_table()
     dt = get_dept_table()

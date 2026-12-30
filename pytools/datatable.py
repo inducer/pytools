@@ -209,9 +209,11 @@ class DataTable:
         this_iter = iter(self.data)
         other_iter = iter(other_table.data)
 
-        result_columns = tuple(self.column_names[this_key_idx]) + \
-                without(tuple(self.column_names), this_key_idx) + \
-                without(tuple(other_table.column_names), other_key_idx)
+        result_columns = (
+            self.column_names[this_key_idx],
+            *without(tuple(self.column_names), this_key_idx),
+            *without(tuple(other_table.column_names), other_key_idx),
+        )
 
         result_data = []
 
